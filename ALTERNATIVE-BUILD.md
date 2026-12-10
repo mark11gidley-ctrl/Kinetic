@@ -12,10 +12,12 @@ Close any previous editor instance using this project. Double-click `Open-Unity-
 
 ## Build on another computer
 
-Transfer this complete source folder to another Windows computer with Unity 6000.6.6f1, Windows Build Support (Mono), and valid activation. Use either route above. Unity Build Automation is another hosted option, but requires your own Unity account/project and repository connection; no hosted account was configured or charged here.
+Transfer this complete source folder to another Windows computer with Unity 6000.7.x, Windows Build Support (Mono), and valid activation. Use either route above. Unity Build Automation is another hosted option, but requires your own Unity account/project and repository connection; no hosted account was configured or charged here.
 
 No EXE is included in this source package. Native gameplay and multiplayer playtesting remain required after the first successful build.
 
 References:
 - https://docs.unity.cn/Packages/com.unity.burst@1.8/manual/getting-started.html
 - https://docs.unity.com/en-us/build-automation/basic-build-configuration/overview
+
+The revised launchers select the installed 6000.7 patch and synchronize its bundled packages; see UPGRADE-UNITY6000.7.md.

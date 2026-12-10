@@ -53,4 +53,6 @@ The deck contains nine stackable crates, twelve dominoes, four rolling barrels, 
 
 Kinetic requires matching game and relay protocol **8** and the **PTK8** compressed-packet header. Finale 1.0 clients/relays cannot join these rooms. Snapshots add motor stance, ground/crouch flags, guard state, shove pose and shove cooldown. Existing profiles, career records and loadouts remain under their previous save keys.
 
-No Windows player is included. Build helpers support both the normal and Burst-disabled routes; a valid working Unity 6000.6.6f1 installation with Windows Build Support is required. Compilation against installed Unity reference assemblies passed, while full editor import, visual inspection and player playtesting remain pending because the editor's licensing IPC startup is blocked in this automated session.
+No Windows player is included. Build helpers support both the normal and Burst-disabled routes; a valid working Unity 6000.7.x installation with Windows Build Support is required. Compilation against installed Unity reference assemblies passed, while full editor import, visual inspection and player playtesting remain pending because the editor's licensing IPC startup is blocked in this automated session.
+
+Editor-launcher update (2026-12-10): automatic 6000.7 patch detection, bundled package preparation and custom editor paths are implemented. Native 6000.7 import and gameplay remain unverified.

@@ -17,5 +17,9 @@
   "pure_assertions": 14104,
   "transport_assertions": 38,
   "relay_tests": 16,
-  "validation_date": "2026-12-07"
+  "validation_date": "2026-12-07",
+  "editor_target_family": "6000.7",
+  "editor_build_tools_revision": 2,
+  "editor_helper_assertions": 14,
+  "unity_6000_7_import": "not_verified"
 }

@@ -1,4 +1,4 @@
-# Parkour Tag Arena — Kinetic 1.1.0
+# Parkour Tag Arena â€” Kinetic 1.1.0
 
 Humanoid athletes, more detailed environments, optional contact combat and an offline physics playground, built on Finale's 44 authored arenas, map workshop, 22 modes, 24 skills, ten perks, LAN and self-hosted internet relay.
 
@@ -6,7 +6,7 @@ This is a **Unity source project**, not a finished Windows player. Reference-ass
 
 ## Start
 
-Use Unity **6000.6.6f1** with Windows Build Support (Mono) and working activation. Open this folder through Unity Hub. Select **Parkour Tag > Arena > Create or Open Tag Game**, then Play. To build, select **Parkour Tag > Arena > Build Windows Game**, or run `Build-Windows.cmd` / `Build-Windows-NoBurst.cmd` on your Windows desktop. Keep the whole resulting player folder together.
+Use Unity **6000.7.x** with Windows Build Support (Mono) and working activation. Run **Build-Unity6000.7.cmd** first, or **Open-Unity-NoBurst.cmd** to open the editor. The launcher detects the installed patch, updates editor-bundled package versions and prepares the project. See [Unity 6000.7 upgrade guide](UPGRADE-UNITY6000.7.md). Select **Parkour Tag > Arena > Create or Open Tag Game**, then Play. To build, select **Parkour Tag > Arena > Build Windows Game**, or run `Build-Windows.cmd` / `Build-Windows-NoBurst.cmd` on your Windows desktop. Keep the whole resulting player folder together.
 
 ## New controls
 

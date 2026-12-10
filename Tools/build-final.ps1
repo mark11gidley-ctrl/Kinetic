@@ -1,11 +1,12 @@
 [CmdletBinding()]
-param([string]$UnityPath,[switch]$DisableBurst,[ValidateRange(1,120)][int]$TimeoutMinutes=20)
+param([string]$UnityPath,[string]$EditorRoot,[switch]$DisableBurst,[ValidateRange(1,120)][int]$TimeoutMinutes=20)
 $ErrorActionPreference='Stop'
 $projectRoot=Split-Path -Parent $PSScriptRoot
 $started=Get-Date
 try {
     $arguments=@{Command='build';TimeoutMinutes=$TimeoutMinutes;DisableBurst=$DisableBurst}
     if($UnityPath){$arguments.UnityPath=$UnityPath}
+    if($EditorRoot){$arguments.EditorRoot=$EditorRoot}
     & (Join-Path $PSScriptRoot 'unity-agent.ps1') @arguments
     if($LASTEXITCODE -ne 0){throw 'Unity build failed. Inspect Logs/agent and confirm the editor opens normally in Unity Hub.'}
     $gameRoot=Join-Path $projectRoot 'Builds/Windows'

@@ -1,0 +1,1 @@
+2026-12-10: PASS 14 PowerShell editor detection and manifest migration assertions using path/package fixtures. PASS all Tools PowerShell syntax. No Unity process launched. Unity 6000.7 native import/build remains unverified.

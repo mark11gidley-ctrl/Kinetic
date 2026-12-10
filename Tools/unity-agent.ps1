@@ -37,11 +37,13 @@ param(
     [ValidateRange(1, 120)]
     [int]$TimeoutMinutes = 20,
     [string]$UnityPath,
+    [string]$EditorRoot,
     [switch]$DisableBurst
 )
 
 $ErrorActionPreference = 'Stop'
 $ProjectPath = Split-Path -Parent $PSScriptRoot
+. (Join-Path $PSScriptRoot 'unity-editor.ps1')
 $AgentLogDir = Join-Path $ProjectPath 'Logs\agent'
 $LedgerPath = Join-Path $AgentLogDir 'runs.jsonl'
 $ManifestPath = Join-Path $ProjectPath 'Packages\manifest.json'
@@ -119,12 +121,9 @@ function Add-Error($Result, [string]$Kind, [string]$Detail, [string]$Hint, [stri
 }
 
 function Resolve-UnityExe {
-    if ($UnityPath) { return $UnityPath }
-    if ($env:UNITY_EXE) { return $env:UNITY_EXE }
-    $versionFile = Join-Path $ProjectPath 'ProjectSettings\ProjectVersion.txt'
-    $line = Select-String -Path $versionFile -Pattern '^m_EditorVersion:\s*(\S+)' | Select-Object -First 1
-    $version = $line.Matches[0].Groups[1].Value
-    return "C:\Program Files\Unity\Hub\Editor\$version\Editor\Unity.exe"
+    $editor = Resolve-ArenaEditor -ProjectRoot $ProjectPath -UnityPath $UnityPath -EditorRoot $EditorRoot
+    $prepared = Initialize-ArenaEditorProject -ProjectRoot $ProjectPath -EditorPath $editor
+    return $editor
 }
 
 function Test-ProjectLocked {
@@ -152,6 +151,10 @@ function Format-Argument([string]$Value) {
 
 function Invoke-Unity([string[]]$Arguments) {
     $exe = Resolve-UnityExe
+      if ($Command -eq 'build') {
+          $support = Join-Path (Split-Path -Parent $exe) 'Data/PlaybackEngines/windowsstandalonesupport'
+          if (-not (Test-Path -LiteralPath $support -PathType Container)) { throw 'Windows Build Support is missing for the selected Unity 6000.7 editor. Add Windows Build Support (Mono) through Unity Hub.' }
+      }
     if ($DisableBurst) { $Arguments += '--burst-disable-compilation' }
     $quoted = $Arguments | ForEach-Object { Format-Argument $_ }
     $process = Start-Process -FilePath $exe -ArgumentList $quoted -PassThru -WindowStyle Hidden
