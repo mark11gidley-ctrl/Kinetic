@@ -1,0 +1,299 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef419812382bf8f45bbb006eba1431a3, type: 3}
+  m_Name: MovementSettings
+  m_EditorClassIdentifier: ParkourTag.Movement::ParkourTag.Movement.MovementSettings
+  Capsule:
+    Radius: 0.35
+    StandHeight: 1.8
+    CrouchHeight: 1
+    EyeOffsetFromTop: 0.12
+  Collision:
+    EnvironmentMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    VolumeMask:
+      serializedVersion: 2
+      m_Bits: 4294967295
+    PlayerLayerName: Player
+    SkinWidth: 0.02
+    MaxSlideIterations: 4
+    MaxDepenetrationIterations: 3
+    MinMoveDistance: 0.0001
+    MaxWalkableSlopeAngle: 50
+    GroundProbeDistance: 0.06
+    GroundSnapDistance: 0.35
+    MaxLandingRiseSpeed: 0.5
+    StepHeight: 0.35
+    ProbeRadius: 0.15
+    MaxWallNormalY: 0.3
+    LedgeTopInset: 0.12
+    LedgeProbeHeadroom: 0.15
+    LedgeEdgeDrop: 0.05
+  Ground:
+    WalkSpeed: 5.5
+    SprintSpeed: 9
+    CrouchSpeed: 3
+    SprintMinForwardInput: 0.5
+    Acceleration: 12
+    AccelerationBySpeed:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1.2
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.6
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0.7
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    Friction: 7
+    StopSpeed: 2
+    FrictionBySpeed:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1.6
+        value: 0.45
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+  Air:
+    Gravity: 26
+    FallGravityMultiplier: 1.5
+    MaxFallSpeed: 45
+    Acceleration: 5
+    WishSpeedCap: 1.1
+    MaxHorizontalSpeed: 20
+  Jump:
+    Height: 1.25
+    CoyoteTime: 0.12
+    BufferTime: 0.12
+    CutGravityMultiplier: 2.5
+    SprintForwardBoost: 0.4
+  Slide:
+    MinEntrySpeed: 6.5
+    EntryBoost: 2.5
+    BoostCooldown: 1
+    MaxBoostedSpeed: 13
+    Deceleration: 3.5
+    SlopeGravityScale: 1
+    SteerRate: 55
+    ExitSpeed: 3.5
+    MaxSpeed: 22
+    MaxFlatDuration: 1.3
+    FlatSlopeAngle: 5
+  WallRun:
+    MinSpeed: 5
+    MinEntryVerticalSpeed: -6
+    EntryUpwardBoost: 1.5
+    MaxEntryUpwardSpeed: 3.5
+    MinAirTime: 0.05
+    RequiredForwardInput: 0.1
+    DetectDistance: 0.45
+    MaxIntoWallDot: 0.75
+    SameWallMinAngle: 30
+    LowProbeHeight: 0.35
+    HighProbeHeight: 0.8
+    RunSpeed: 9.5
+    Acceleration: 8
+    MaxDuration: 1.6
+    GravityOverTime:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 0.5
+        value: 0.15
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    StickSpeed: 2
+    DetachPushSpeed: 1.5
+    ReattachCooldown: 0.25
+  WallJump:
+    OutSpeed: 6.5
+    UpSpeed: 7
+    AlongWallSpeedRetention: 1
+    LookInfluence: 0.35
+    CoyoteTime: 0.12
+  WallClimb:
+    DetectDistance: 0.5
+    MaxFacingAngle: 35
+    MinForwardInput: 0.5
+    MaxEntryFallSpeed: 4
+    ProbeHeight: 0.6
+    BaseSpeed: 5.5
+    SpeedFromMomentum: 0.25
+    MaxSpeed: 8
+    SpeedOverTime:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 1
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 0.2
+        inSlope: 0
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    MaxDuration: 0.65
+    StickSpeed: 1
+    KickOutSpeed: 6.5
+    KickUpSpeed: 6
+  Vault:
+    MinHeight: 0.45
+    MaxHeight: 1.25
+    MaxDepth: 1.6
+    DepthStep: 0.2
+    DepthTolerance: 0.15
+    DetectDistance: 0.5
+    LookAheadTime: 0.1
+    MinSpeed: 3
+    MinForwardInput: 0.1
+    MaxApproachAngle: 45
+    Clearance: 0.3
+    LandingClearance: 0.1
+    MaxLandingDrop: 3
+    MinDuration: 0.25
+    MaxDuration: 0.6
+    SpeedRetention: 1
+    ExitBoost: 0.5
+    MinExitSpeed: 5
+  Mantle:
+    MaxHeight: 1.4
+    DetectDistance: 0.45
+    MinForwardInput: 0.3
+    Duration: 0.25
+    DurationPerMeter: 0.12
+    Clearance: 0.1
+    ArcHeightFactor: 0.5
+    Inset: 0.15
+    SpeedRetention: 0.5
+    ExitSpeed: 3
+  Ledge:
+    MaxGrabHeight: 2.4
+    DetectDistance: 0.45
+    MaxRiseSpeed: 1.5
+    HandHeight: 1.75
+    WallOffset: 0.03
+    SnapDuration: 0.12
+    ShimmySpeed: 1.6
+    ShimmyDeadzone: 0.2
+    ShimmyHeightTolerance: 0.25
+    PullUpDuration: 0.5
+    RegrabCooldown: 0.4
+    JumpAwayBackInput: -0.5
+    JumpAwayOutSpeed: 5
+    JumpAwayUpSpeed: 5.5
+    DropAwaySpeed: 0.5
+  Landing:
+    HardLandingSpeed: 15
+    RollWindow: 0.25
+    RollDuration: 0.5
+    RollMinSpeed: 5
+    RollFallToForward: 0.15
+    RollDeceleration: 2
+    RollSteerRate: 45
+    RollJumpMinTime: 0.2
+    StaggerDuration: 0.45
+    StaggerSpeedRetention: 0.25
+    StaggerControl: 0.3
+  Chain:
+    Window: 0.6
+    Decay: 0.75
+    MaxCount: 8
+    WallKickBonus: 1
+    SlideHopBonus: 0.8
+    MaxSpeed: 16

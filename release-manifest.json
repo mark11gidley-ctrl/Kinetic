@@ -1,0 +1,21 @@
+{
+  "version": "1.1.0",
+  "name": "Kinetic",
+  "wire_protocol": 8,
+  "packet_header": "PTK8",
+  "authored_maps": 44,
+  "workshop_map_types": 1,
+  "match_modes": 22,
+  "skills": 24,
+  "perks": 10,
+  "humanoids": "procedural_articulated",
+  "contact_combat": "optional_host_authoritative",
+  "physics_lab": "offline_only",
+  "unity_reference_compile": "passed",
+  "full_editor_import": "not_verified",
+  "windows_player": "not_included_licensing_startup_blocker",
+  "pure_assertions": 14104,
+  "transport_assertions": 38,
+  "relay_tests": 16,
+  "validation_date": "2026-12-07"
+}

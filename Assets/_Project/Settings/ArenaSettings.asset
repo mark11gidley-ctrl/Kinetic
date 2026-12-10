@@ -1,0 +1,73 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 015f0c6c55267c82926d9036496e7609, type: 3}
+  m_Name: ArenaSettings
+  m_EditorClassIdentifier: ParkourTag.Arena::ParkourTag.Arena.ArenaSettings
+  RoundSeconds: 120
+  Countdown: 4
+  TagRange: 1.65
+  TagProtection: 2.5
+  RescueSeconds: 1.5
+  PotatoFuse: 18
+  DashCooldown: 6
+  DashImpulse: 12
+  PickupRespawn: 16
+  PickupDuration: 7
+  RespawnFloor: -12
+  BotRepathSeconds: 0.65
+  BotJumpInterval: 1.2
+  BotSprintSpeed: 8
+  DefaultBots: 6
+  MaxPlayers: 12
+  Port: 7777
+  SnapshotInterval: 0.05
+  ClientTimeout: 8
+  InputTimeout: 0.35
+  MapHalfSize: 38
+  SpawnClearance: 4
+  Difficulty: 1
+  Abilities: 1
+  Pickups: 1
+  Traversal: 1
+  DoubleJump: 1
+  Stamina: 1
+  SlideBoost: 1
+  TagCombos: 1
+  Practice: 0
+  RotateMaps: 0
+  SpeedMultiplier: 1
+  GravityMultiplier: 1
+  ScoreLimit: 0
+  ShieldSeconds: 3
+  BlinkDistance: 7
+  LeapSpeed: 12
+  PulseSeconds: 7
+  GrappleRange: 30
+  GrapplePull: 24
+  GrappleSeconds: 2.5
+  GrappleCooldown: 8
+  MaxStamina: 100
+  SprintDrain: 14
+  StaminaRegen: 20
+  SkillCost: 25
+  DoubleJumpCost: 18
+  LaunchSpeed: 16
+  SlowMultiplier: 0.55
+  PortalCooldown: 3
+  SlideBoostImpulse: 2.5
+  SkillCooldowns:
+  - 6
+  - 12
+  - 8
+  - 10
+  - 10
+  - 8

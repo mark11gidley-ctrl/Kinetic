@@ -1,0 +1,1 @@
+PASS {"ArenaMap": 45, "TagMode": 22, "Skill": 24, "Perk": 10}; C# metadata complete; GUIDs unique; protocol 8/PTK8 aligned.

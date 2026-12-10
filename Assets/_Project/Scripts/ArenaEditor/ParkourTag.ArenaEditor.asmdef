@@ -1,0 +1,5 @@
+{
+  "name": "ParkourTag.ArenaEditor",
+  "references": ["ParkourTag.Arena", "ParkourTag.Editor", "ParkourTag.Movement", "ParkourTag.Core"],
+  "includePlatforms": ["Editor"]
+}

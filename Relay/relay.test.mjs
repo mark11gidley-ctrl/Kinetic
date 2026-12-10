@@ -1,0 +1,29 @@
+import {deflateRawSync} from 'node:zlib';import {test} from 'node:test';import assert from 'node:assert/strict';import dgram from 'node:dgram';import {once} from 'node:events';
+import {decode,encode} from './packet-codec.mjs';import {RelayRooms} from './relay-core.mjs';import {startRelay} from './start-relay.mjs';
+const room='TESTROOM',hostToken='a'.repeat(32),guestToken='b'.repeat(32),host={address:'127.0.0.1',port:41001},guest={address:'127.0.0.1',port:41002};
+const msg=(kind,token=hostToken,extra={})=>Buffer.from(JSON.stringify({relay:8,room,token,kind,...extra}));
+function registered(){let r=new RelayRooms();r.receive(msg('host'),host);r.receive(msg('join',guestToken),guest);return r;}
+test('bounded codec rejects malformed data and preserves large payloads',()=>{const body={text:'x'.repeat(30000)};const packet=encode(body);assert.ok(packet.length<1000);assert.deepEqual(JSON.parse(decode(packet)),body);assert.equal(encode(Buffer.alloc(48001)),null);assert.equal(decode(Buffer.concat([Buffer.from('PTK8'),deflateRawSync(Buffer.alloc(60000))])),null);assert.equal(decode(Buffer.alloc(16001)),null);assert.equal(decode(Buffer.from([80,84,75,56,255,255])),null);});
+test('host and guest registration assign distinct logical peers',()=>{let r=new RelayRooms();assert.equal(r.receive(msg('host'),host)[0].body.peer,0);assert.equal(r.receive(msg('join',guestToken),guest)[0].body.peer,1);});
+test('host room cannot be replaced by another token',()=>{let r=registered();assert.equal(r.receive(msg('host','c'.repeat(32)),guest)[0].body.kind,'error');assert.equal(r.rooms.get(room).host.token,hostToken);});
+test('guest input routes only to host',()=>{let r=registered();const [out]=r.receive(msg('data',guestToken,{target:0,packet:{protocol:8,kind:'input',sequence:10}}),guest);assert.equal(out.body.peer,1);assert.deepEqual(out.to,host);assert.equal(out.body.packet.sequence,10);});
+test('host snapshot routes only to chosen guest',()=>{let r=registered();const [out]=r.receive(msg('data',hostToken,{target:1,packet:{protocol:8,kind:'state'}}),host);assert.deepEqual(out.to,guest);assert.equal(out.body.peer,0);});
+test('guest cannot address another guest',()=>{let r=registered();assert.equal(r.receive(msg('data',guestToken,{target:1,packet:{protocol:8,kind:'input'}}),guest).length,0);});
+test('unknown token cannot inject data',()=>{let r=registered();assert.equal(r.receive(msg('data','c'.repeat(32),{target:0,packet:{protocol:8,kind:'input'}}),guest).length,0);});
+test('endpoint spoof with valid token is rejected until re-registration',()=>{let r=registered();assert.equal(r.receive(msg('data',guestToken,{target:0,packet:{protocol:8,kind:'input'}}),host).length,0);});
+test('registration retries preserve assigned peer and occupancy',()=>{let r=registered();assert.equal(r.receive(msg('join',guestToken),guest)[0].body.peer,1);assert.equal(r.rooms.get(room).guests.size,1);});
+test('malformed, oversized and invalid version packets are dropped',()=>{let r=registered();for(const data of [Buffer.from('???'),Buffer.alloc(16001),Buffer.from('null'),Buffer.from('{"relay":2}'),msg('data',guestToken,{target:0,packet:{protocol:2,kind:'input'}})])assert.equal(r.receive(data,guest).length,0);});
+test('invalid codes and tokens rejected',()=>{let r=new RelayRooms();assert.equal(r.receive(msg('host',hostToken,{room:'../'}),host).length,0);assert.equal(r.receive(msg('host','short'),host).length,0);});
+test('capacity checked before allocating rooms and guests',()=>{let r=new RelayRooms({maxRooms:1,maxGuests:1});r.receive(msg('host'),host);assert.equal(r.receive(msg('host','c'.repeat(32),{room:'SECONDROOM'}),guest)[0].body.kind,'error');r.receive(msg('join',guestToken),guest);assert.equal(r.receive(msg('join','d'.repeat(32)),{...guest,port:41003})[0].body.kind,'error');});
+test('inactive guests expire and IDs can be reused',()=>{let time=0;let r=new RelayRooms({now:()=>time});r.receive(msg('host'),host);r.receive(msg('join',guestToken),guest);time=29000;r.receive(msg('host'),host);time=31000;r.sweep();assert.equal(r.rooms.get(room).guests.size,0);assert.equal(r.receive(msg('join','c'.repeat(32)),guest)[0].body.peer,1);});
+test('inactive host expires its entire room',()=>{let time=0;let r=new RelayRooms({now:()=>time});r.receive(msg('host'),host);time=31000;r.sweep();assert.equal(r.rooms.size,0);});
+test('per-endpoint flood is bounded',()=>{let r=registered();for(let i=0;i<500;i++)r.receive(msg('join',guestToken),guest);assert.equal(r.receive(msg('join',guestToken),guest).length,0);});
+test('separate UDP sockets exchange welcome, input and snapshot via live relay',async()=>{
+  const relay=startRelay({port:0,host:'127.0.0.1',quiet:true});await once(relay.socket,'listening');
+  const h=dgram.createSocket('udp4'),g=dgram.createSocket('udp4');h.bind(0,'127.0.0.1');g.bind(0,'127.0.0.1');await Promise.all([once(h,'listening'),once(g,'listening')]);
+  const exchange=async(s,data)=>{const result=once(s,'message',{signal:AbortSignal.timeout(2000)});s.send(data,relay.socket.address().port,'127.0.0.1');return JSON.parse(decode((await result)[0]));};
+  try{assert.equal((await exchange(h,msg('host'))).kind,'ok');assert.equal((await exchange(g,msg('join',guestToken))).peer,1);
+    const input=once(h,'message',{signal:AbortSignal.timeout(2000)});g.send(msg('data',guestToken,{target:0,packet:{protocol:8,kind:'input',sequence:42}}),relay.socket.address().port,'127.0.0.1');assert.equal(JSON.parse(decode((await input)[0])).packet.sequence,42);
+    const snap=once(g,'message',{signal:AbortSignal.timeout(2000)});h.send(msg('data',hostToken,{target:1,packet:{protocol:8,kind:'state',sequence:43}}),relay.socket.address().port,'127.0.0.1');assert.equal(JSON.parse(decode((await snap)[0])).packet.sequence,43);
+  }finally{h.close();g.close();relay.socket.close();}
+});

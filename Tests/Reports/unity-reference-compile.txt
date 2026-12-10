@@ -1,0 +1,1 @@
+PASS full Arena/ArenaEditor reference-assembly compile; zero warnings/errors. Not a full Unity import or player build (2026-12-07).

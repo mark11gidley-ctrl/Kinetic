@@ -1,0 +1,11 @@
+services:
+  parkour-relay:
+    build: .
+    ports:
+      - "7778:7778/udp"
+    environment:
+      BIND: "0.0.0.0"
+      PORT: "7778"
+    restart: unless-stopped
+    read_only: true
+    mem_limit: 192m

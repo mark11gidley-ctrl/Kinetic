@@ -1,0 +1,6 @@
+{
+  "name": "ParkourTag.Arena",
+  "rootNamespace": "ParkourTag.Arena",
+  "references": ["ParkourTag.Core", "ParkourTag.Movement", "Unity.InputSystem", "Unity.AI.Navigation"],
+  "autoReferenced": true
+}
