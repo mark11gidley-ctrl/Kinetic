@@ -2,7 +2,15 @@
 
 Humanoid athletes, more detailed environments, optional contact combat and an offline physics playground, built on Finale's 44 authored arenas, map workshop, 22 modes, 24 skills, ten perks, LAN and self-hosted internet relay.
 
-This is a **Unity source project**, not a finished Windows player. Reference-assembly compilation and automated rule/socket tests passed. Full editor import, visual inspection, gameplay balance and target-device performance remain unverified. Earlier automated editor attempts failed at licensing startup. A subsequent desktop build succeeded and the user reported the installer working; the repository source archive does not embed that EXE.
+The Windows installer and portable player are published as a pre-release. The desktop Unity 6000.6.6f1 build succeeded and the user confirmed the installer works. Comprehensive visual, physics, multiplayer and performance acceptance testing remains pending. Unity 6000.7 native import/build remains unverified.
+
+## Download and play
+
+- [Windows installer](https://github.com/mark11gidley-ctrl/Kinetic/releases/download/v1.1.0/Kinetic-1.1.0-Windows-Setup.exe)
+- [Portable Windows ZIP](https://github.com/mark11gidley-ctrl/Kinetic/releases/download/v1.1.0/ParkourTagArena-v1.1.0-Kinetic-Windows.zip)
+- [Release notes](https://github.com/mark11gidley-ctrl/Kinetic/releases/tag/v1.1.0)
+
+Unity is not required to play. For the portable ZIP, extract the whole archive and keep all adjacent files with ParkourTagArena.exe.
 
 ## Start
 

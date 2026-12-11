@@ -24,5 +24,9 @@
   "unity_6000_7_import": "not_verified",
   "optional_editor_family": "6000.7",
   "installer_source": "Tools/Installer/Setup.cs",
-  "release_verification": "release-verification.json"
+  "release_verification": "release-verification.json",
+  "release_url": "https://github.com/mark11gidley-ctrl/Kinetic/releases/tag/v1.1.0",
+  "release_tag": "v1.1.0",
+  "release_prerelease": true,
+  "release_assets_published": true
 }

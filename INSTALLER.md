@@ -18,6 +18,6 @@ The normal build/open launchers default to the verified 6000.6 family. **Build-U
 
 Setup installs for the current Windows user under `%LOCALAPPDATA%/Programs/Kinetic`, adds Start-menu shortcuts and an uninstall entry, and optionally creates a desktop shortcut. It includes the complete Unity player so Unity is not required to play. Existing install folders/registrations are refused rather than overwritten. Uninstall preserves player-added or changed files and keeps saves in the user profile.
 
-The supplied installer is unsigned. Its SHA-256 is recorded for integrity comparison; a matching hash is not a code-signing certificate. Binary packages are published separately as release assets, not stored in source history. Until those assets are uploaded, the repository ZIP contains source and build scripts only.
+The supplied installer is unsigned. Its SHA-256 is recorded for integrity comparison; a matching hash is not a code-signing certificate. Binary packages are published separately as release assets, not stored in source history. The Windows assets are available from [v1.1.0](https://github.com/mark11gidley-ctrl/Kinetic/releases/tag/v1.1.0). The repository ZIP contains source and build scripts only.
 
 `Tools/test-installer.ps1` and `Tools/test-uninstall.ps1` are optional, explicit desktop QA scripts. They run installers and modify test shortcuts/registration; they are not run automatically when the source is checked out or built. Compile-only installer checks do not perform an installation.
