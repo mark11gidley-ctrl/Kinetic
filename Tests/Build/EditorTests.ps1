@@ -8,6 +8,7 @@ function Check([bool]$condition,[string]$label) { if(-not $condition){throw "FAI
 $fakeProject=Join-Path $fixture 'project with spaces'
 foreach($dir in @('Tools','Packages','ProjectSettings')) { New-Item -ItemType Directory -Path (Join-Path $fakeProject $dir) -Force | Out-Null }
 Copy-Item -LiteralPath (Join-Path $project 'Tools/editor-compatibility.json') -Destination (Join-Path $fakeProject 'Tools/editor-compatibility.json')
+Set-Content -LiteralPath (Join-Path $fakeProject 'Tools/editor-compatibility.json') -Value '{"preferredEditorFamily":"6000.7"}'
 Set-Content -LiteralPath (Join-Path $fakeProject 'ProjectSettings/ProjectVersion.txt') -Value 'm_EditorVersion: 6000.6.6f1'
 Set-Content -LiteralPath (Join-Path $fakeProject 'Packages/manifest.json') -Value '{"dependencies":{"com.unity.render-pipelines.universal":"17.6.0","com.unity.ai.navigation":"2.0.15"}}'
 $editors=Join-Path $fixture 'custom editors'
@@ -29,6 +30,8 @@ try {
     Check ((Resolve-ArenaEditor -ProjectRoot $fakeProject) -eq $selected) 'environment Hub root override'
     $bad=$false;try {Resolve-ArenaEditor -ProjectRoot $fakeProject -UnityPath (Join-Path $editors '6000.6.6f1/Editor/Unity.exe') | Out-Null}catch{$bad=$_.Exception.Message -like '*targets Unity 6000.7*'}
     Check $bad 'reject wrong editor family'
+    Check ((Resolve-ArenaEditor -ProjectRoot $fakeProject -EditorRoot $editors -EditorFamily '6000.6').EndsWith('6000.6.6f1\Editor\Unity.exe')) 'explicit legacy editor family remains available'
+    Check ((Resolve-ArenaEditor -ProjectRoot $fakeProject -EditorRoot $editors -EditorFamily '6000.7') -eq $selected) 'dedicated 6000.7 launcher selects 6000.7'
     $bad=$false;try {Resolve-ArenaEditor -ProjectRoot $fakeProject -UnityPath (Join-Path $fixture 'absent.exe') | Out-Null}catch{$bad=$_.Exception.Message -like '*not found*'}
     Check $bad 'clear error for absent explicit executable'
     $packageRoot=Join-Path (Split-Path -Parent $selected) 'Data/Resources/PackageManager/BuiltInPackages/com.unity.render-pipelines.universal'

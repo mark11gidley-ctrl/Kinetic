@@ -38,6 +38,7 @@ param(
     [int]$TimeoutMinutes = 20,
     [string]$UnityPath,
     [string]$EditorRoot,
+    [ValidateSet("6000.6","6000.7")][string]$EditorFamily,
     [switch]$DisableBurst
 )
 
@@ -121,7 +122,7 @@ function Add-Error($Result, [string]$Kind, [string]$Detail, [string]$Hint, [stri
 }
 
 function Resolve-UnityExe {
-    $editor = Resolve-ArenaEditor -ProjectRoot $ProjectPath -UnityPath $UnityPath -EditorRoot $EditorRoot
+    $editor = Resolve-ArenaEditor -ProjectRoot $ProjectPath -UnityPath $UnityPath -EditorRoot $EditorRoot -EditorFamily $EditorFamily
     $prepared = Initialize-ArenaEditorProject -ProjectRoot $ProjectPath -EditorPath $editor
     return $editor
 }
@@ -153,7 +154,7 @@ function Invoke-Unity([string[]]$Arguments) {
     $exe = Resolve-UnityExe
       if ($Command -eq 'build') {
           $support = Join-Path (Split-Path -Parent $exe) 'Data/PlaybackEngines/windowsstandalonesupport'
-          if (-not (Test-Path -LiteralPath $support -PathType Container)) { throw 'Windows Build Support is missing for the selected Unity 6000.7 editor. Add Windows Build Support (Mono) through Unity Hub.' }
+          if (-not (Test-Path -LiteralPath $support -PathType Container)) { throw 'Windows Build Support is missing for the selected Unity editor. Add Windows Build Support (Mono) through Unity Hub.' }
       }
     if ($DisableBurst) { $Arguments += '--burst-disable-compilation' }
     $quoted = $Arguments | ForEach-Object { Format-Argument $_ }

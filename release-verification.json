@@ -1,0 +1,19 @@
+{
+  "version": "1.1.0",
+  "unity_editor_used": "6000.6.6f1",
+  "windows_build": "succeeded",
+  "user_reported_launch": "works",
+  "installer_signature": "not_signed",
+  "files": [
+    {
+      "name": "Kinetic-1.1.0-Windows-Setup.exe",
+      "bytes": 39939584,
+      "sha256": "322a372167ccc4bc08390be5c1698d2e1c2da325fad780283719d3da10ff4745"
+    },
+    {
+      "name": "ParkourTagArena-v1.1.0-Kinetic-Windows.zip",
+      "bytes": 39914968,
+      "sha256": "f933ad4bcce6c0051b4c7a6d1daf4778fb7720b2cb752f3e6af451f73920978a"
+    }
+  ]
+}

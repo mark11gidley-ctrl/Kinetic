@@ -9,9 +9,9 @@ function Get-ArenaEditorVersion([string]$EditorPath) {
 }
 
 function Resolve-ArenaEditor {
-    param([string]$ProjectRoot,[string]$UnityPath,[string]$EditorRoot)
+    param([string]$ProjectRoot,[string]$UnityPath,[string]$EditorRoot,[ValidateSet("6000.6","6000.7")][string]$EditorFamily)
     $config = Get-Content -LiteralPath (Join-Path $ProjectRoot 'Tools/editor-compatibility.json') -Raw | ConvertFrom-Json
-    $family = [string]$config.preferredEditorFamily
+    $family = if ($EditorFamily) { $EditorFamily } else { [string]$config.preferredEditorFamily }
     $explicit = if ($UnityPath) { $UnityPath } elseif ($env:UNITY_EXE) { $env:UNITY_EXE } else { $null }
     if ($explicit) {
         if (-not (Test-Path -LiteralPath $explicit -PathType Leaf)) { throw "Unity.exe was not found: $explicit" }

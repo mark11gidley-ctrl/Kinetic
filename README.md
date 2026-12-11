@@ -2,11 +2,13 @@
 
 Humanoid athletes, more detailed environments, optional contact combat and an offline physics playground, built on Finale's 44 authored arenas, map workshop, 22 modes, 24 skills, ten perks, LAN and self-hosted internet relay.
 
-This is a **Unity source project**, not a finished Windows player. Reference-assembly compilation and automated rule/socket tests passed. Full editor import, visual inspection, gameplay balance and target-device performance remain unverified. Recent Unity editor launches in the automated session failed to initialize licensing IPC; disabling Burst did not resolve that blocker. No EXE is included.
+This is a **Unity source project**, not a finished Windows player. Reference-assembly compilation and automated rule/socket tests passed. Full editor import, visual inspection, gameplay balance and target-device performance remain unverified. Earlier automated editor attempts failed at licensing startup. A subsequent desktop build succeeded and the user reported the installer working; the repository source archive does not embed that EXE.
 
 ## Start
 
-Use Unity **6000.7.x** with Windows Build Support (Mono) and working activation. Run **Build-Unity6000.7.cmd** first, or **Open-Unity-NoBurst.cmd** to open the editor. The launcher detects the installed patch, updates editor-bundled package versions and prepares the project. See [Unity 6000.7 upgrade guide](UPGRADE-UNITY6000.7.md). Select **Parkour Tag > Arena > Create or Open Tag Game**, then Play. To build, select **Parkour Tag > Arena > Build Windows Game**, or run `Build-Windows.cmd` / `Build-Windows-NoBurst.cmd` on your Windows desktop. Keep the whole resulting player folder together.
+The user confirmed the Windows installer works. Its player was built with **Unity 6000.6.6f1**; exact release hashes are in [release-verification.json](release-verification.json). See [installer instructions](INSTALLER.md) for packaging and installation. Binary packages are separate release assets; the repository ZIP contains source and builders.
+
+Normal **Build-Windows.cmd**, **Open-Game.cmd** and **Make-Installer.cmd** use the proven 6000.6 family. Use **Build-Unity6000.7.cmd** to explicitly select an installed 6000.7 editor, or pass `-EditorFamily 6000.7` to the other launchers. Install Windows Build Support (Mono) for the selected editor. Full native 6000.7 import/build remains unverified. See [editor upgrade guide](UPGRADE-UNITY6000.7.md).
 
 ## New controls
 

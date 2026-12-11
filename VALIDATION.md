@@ -13,3 +13,7 @@
 Full Unity import/compilation pipeline, actual player build/launch, character appearance, procedural animation, foot placement, generated audio, camera clipping, physics stability, map navigation after furniture placement, multiplayer gameplay across two PCs, public internet deployment, performance, balance and clean-install saves.
 
 Previous actual editor attempts failed with licensing IPC connection errors. A Burst-disabled attempt also failed at licensing initialization. This update does not bypass activation. No new player-build success is claimed.
+
+## Desktop build evidence — 2026-12-11
+
+A subsequent desktop Unity 6000.6.6f1 Windows build succeeded. Its portable archive matches the successful receipt and includes all required player files. The user reported the installer working. Installer and uninstaller source compile checks and 16 editor/helper assertions passed; the installer was not executed by these compile-only checks. Earlier pending native-build statements above describe the initial automated session. Full 6000.7 and gameplay acceptance tests remain pending.

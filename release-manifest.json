@@ -12,14 +12,17 @@
   "contact_combat": "optional_host_authoritative",
   "physics_lab": "offline_only",
   "unity_reference_compile": "passed",
-  "full_editor_import": "not_verified",
-  "windows_player": "not_included_licensing_startup_blocker",
+  "full_editor_import": "succeeded_6000.6.6f1_desktop_build",
+  "windows_player": "built_user_reported_working",
   "pure_assertions": 14104,
   "transport_assertions": 38,
   "relay_tests": 16,
   "validation_date": "2026-12-07",
-  "editor_target_family": "6000.7",
+  "editor_target_family": "6000.6",
   "editor_build_tools_revision": 2,
-  "editor_helper_assertions": 14,
-  "unity_6000_7_import": "not_verified"
+  "editor_helper_assertions": 16,
+  "unity_6000_7_import": "not_verified",
+  "optional_editor_family": "6000.7",
+  "installer_source": "Tools/Installer/Setup.cs",
+  "release_verification": "release-verification.json"
 }

@@ -1,10 +1,10 @@
 [CmdletBinding()]
-param([string]$UnityPath,[string]$EditorRoot,[switch]$DisableBurst)
+param([string]$UnityPath,[string]$EditorRoot,[ValidateSet("6000.6","6000.7")][string]$EditorFamily,[switch]$DisableBurst)
 $ErrorActionPreference = 'Stop'
 $arenaProject = Split-Path -Parent $PSScriptRoot
 . (Join-Path $PSScriptRoot 'unity-editor.ps1')
 try {
-    $editorExe = Resolve-ArenaEditor -ProjectRoot $arenaProject -UnityPath $UnityPath -EditorRoot $EditorRoot
+    $editorExe = Resolve-ArenaEditor -ProjectRoot $arenaProject -UnityPath $UnityPath -EditorRoot $EditorRoot -EditorFamily $EditorFamily
     $lock = Join-Path $arenaProject 'Temp/UnityLockfile'
     if (Test-Path -LiteralPath $lock) {
         try { $stream=[IO.File]::Open($lock,'Open','ReadWrite','None');$stream.Dispose() }
